@@ -44,25 +44,30 @@ layout {
   }
 }
 
-// Home PC: three 2560x1440 monitors, arranged left-to-right as DP-2, DP-1, DP-3.
-// Omitting the refresh rate selects the highest available rate for that resolution.
-output "DP-2" {
+// Home PC: middle, primary monitor.
+// WFH with laptop: right, primary monitor.
+// Serial-matched so whichever DP port it enumerates as works.
+// x=0: on the home PC it claims x=0 directly. On the laptop it overlaps eDP-1, so Niri auto-places
+// it flush right of the laptop panel.
+output "Dell Inc. DELL AW2723DF 5GHJNP3" {
   mode "2560x1440"
   scale 1
   position x=0 y=0
 }
 
+// Home PC: the UltraSharps flank the Alienware (DP-1 left of it, DP-3 right).
+// Omitting the refresh rate selects the highest available rate for that resolution.
 output "DP-1" {
   mode "2560x1440"
   scale 1
-  position x=2560 y=0
+  position x=-2560 y=0
   focus-at-startup
 }
 
 output "DP-3" {
   mode "2560x1440"
   scale 1
-  position x=5120 y=0
+  position x=2560 y=0
 }
 
 // Framework Laptop 13 Pro built-in panel. Ignored where no eDP-1 exists.
