@@ -1,0 +1,10 @@
+---
+schemaVersion: "1"
+
+env:
+  OPENCODE_CLI_CONFIG_CONTENT: |
+    {
+      "$schema": "https://opencode.ai/v2/cli.json",
+      "theme": { "name": "catppuccin" },
+      "keybinds": { "command.palette.show": "ctrl+alt+p" }
+    }
