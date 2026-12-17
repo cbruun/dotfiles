@@ -139,6 +139,11 @@ binds {
   Mod+S     hotkey-overlay-title="Toggle Control Center: Noctalia" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
   Mod+Comma hotkey-overlay-title="Open Settings: Noctalia"         { spawn "noctalia" "msg" "settings-toggle"; }
 
+  // Screen recording via the Noctalia screen_recorder plugin.
+  Mod+Alt+R       repeat=false hotkey-overlay-title="Toggle Screen Recording: Noctalia" { spawn "noctalia" "msg" "plugin" "noctalia/screen_recorder:service" "all" "toggle"; }
+  Mod+Alt+Shift+R repeat=false hotkey-overlay-title="Toggle Replay Buffer: Noctalia"    { spawn "noctalia" "msg" "plugin" "noctalia/screen_recorder:service" "all" "replay-toggle"; }
+  Mod+Alt+S       repeat=false hotkey-overlay-title="Save Replay Buffer: Noctalia"      { spawn "noctalia" "msg" "plugin" "noctalia/screen_recorder:service" "all" "replay-save"; }
+
   // Focus an app's window when one exists, otherwise launch it. The regex must match the app_id
   // reported by `niri msg --json windows`. Chrome PWAs derive theirs from the URL.
   Mod+F8  repeat=false hotkey-overlay-title="Focus or Open: Obsidian" { spawn "focus-or-open" "^md\\.obsidian\\.Obsidian$" "obsidian_obsidian"; }
@@ -260,7 +265,11 @@ binds {
   Mod+V       { toggle-window-floating; }
   Mod+W       { toggle-column-tabbed-display; }
 
+  // Screenshots using Noctalia.
+  Print      hotkey-overlay-title="Snip Region: Noctalia"       { spawn "noctalia" "msg" "screenshot-region" "--annotate"; }
+  Ctrl+Print hotkey-overlay-title="Screenshot Screen: Noctalia" { spawn "noctalia" "msg" "screenshot-fullscreen"; }
+  Alt+Print  hotkey-overlay-title="Screenshot Window: Niri"     { screenshot-window; }
+
   // Others
-  Print { screenshot; }
   Mod+Shift+E { quit; }
 }
