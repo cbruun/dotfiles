@@ -116,3 +116,6 @@ timeout = 1200
 locked_timeout = 900
 action = "lock_and_suspend"
 enabled = true
+
+[plugins]
+enabled = ["noctalia/screen_recorder"]
