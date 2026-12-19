@@ -1,139 +1,152 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "zeldoc/zdev",
-  "small_model": "zeldoc/zdev",
-  "autoupdate": false,
-  "provider": {
+  "update": "disable",
+  "agents": {
+    "title": {
+      "model": "zeldoc/zdev",
+    },
+  },
+  "providers": {
     "zeldoc": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "Zeldoc",
-      "options": {
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
         "baseURL": "https://api.zeldoc.ai/v1",
         "apiKey": "{env:ZELDOC_API_KEY}",
       },
       "models": {
         "zdev": {
           "name": "ZDev",
-          "attachment": true,
-          "reasoning": true,
-          "tool_call": true,
-          "temperature": true,
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"],
+            "temperature": true,
+            "reasoning": {
+              "supported": true,
+            },
+          },
           "limit": {
             "context": 1000000,
             "output": 131072,
           },
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"],
-          },
-          "options": {
+          "body": {
             "reasoning_effort": "high",
           },
-          "variants": {
-            "low": {
-              "reasoningEffort": "low",
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low",
+              },
             },
-            "high": {
-              "reasoningEffort": "high",
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high",
+              },
             },
-            "max": {
-              "reasoningEffort": "max",
+            {
+              "id": "max",
+              "settings": {
+                "reasoningEffort": "max",
+              },
             },
-          },
+          ],
         },
       },
     },
   },
-  "permission": {
-    "doom_loop": "ask",
-    "edit": "allow",
-    "external_directory": "ask",
-    "read": "allow",
-    "websearch": "allow",
-    "webfetch": "allow",
-    "bash": {
-      // default to ask
-      "*": "ask",
+  "permissions": [
+    { "action": "doom_loop", "resource": "*", "effect": "ask" },
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "websearch", "resource": "*", "effect": "allow" },
+    { "action": "webfetch", "resource": "*", "effect": "allow" },
 
-      // git read-only history inspection
-      "git status": "allow",
-      "git status *": "allow",
-      "git log": "allow",
-      "git log *": "allow",
-      "git diff": "allow",
-      "git diff *": "allow",
-      "git show": "allow",
-      "git show *": "allow",
-      "git rev-parse": "allow",
-      "git rev-parse *": "allow",
-      "git blame": "allow",
-      "git blame *": "allow",
-      "git ls-files": "allow",
-      "git ls-files *": "allow",
-      // -> bare-only: with args these mutate (create branch/tag/remote)
-      "git branch": "allow",
-      "git tag": "allow",
-      "git remote": "allow",
-      "git stash list": "allow",
-      "git stash list *": "allow",
+    // default to ask
+    { "action": "shell", "resource": "*", "effect": "ask" },
 
-      // metadata / low-risk inspection
-      "column": "allow",
-      "column *": "allow",
-      "find": "allow",
-      "find *": "allow",
-      "ls": "allow",
-      "ls *": "allow",
-      "pwd": "allow",
-      "sort": "allow",
-      "sort *": "allow",
-      "tree": "allow",
-      "tree *": "allow",
-      "uname": "allow",
-      "uname *": "allow",
-      "uniq": "allow",
-      "uniq *": "allow",
-      "wc": "allow",
-      "wc *": "allow",
-      "which": "allow",
-      "which *": "allow",
-      "whoami": "allow",
+    // git read-only history inspection
+    { "action": "shell", "resource": "git status", "effect": "allow" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git log", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git show", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+    { "action": "shell", "resource": "git rev-parse", "effect": "allow" },
+    { "action": "shell", "resource": "git rev-parse *", "effect": "allow" },
+    { "action": "shell", "resource": "git blame", "effect": "allow" },
+    { "action": "shell", "resource": "git blame *", "effect": "allow" },
+    { "action": "shell", "resource": "git ls-files", "effect": "allow" },
+    { "action": "shell", "resource": "git ls-files *", "effect": "allow" },
+    // -> bare-only: with args these mutate (create branch/tag/remote)
+    { "action": "shell", "resource": "git branch", "effect": "allow" },
+    { "action": "shell", "resource": "git tag", "effect": "allow" },
+    { "action": "shell", "resource": "git remote", "effect": "allow" },
+    { "action": "shell", "resource": "git stash list", "effect": "allow" },
+    { "action": "shell", "resource": "git stash list *", "effect": "allow" },
 
-      // reads / extraction / transforms
-      "awk *": "allow",
-      "base64": "allow",
-      "base64 *": "allow",
-      "cat": "allow",
-      "cat *": "allow",
-      "diff *": "allow",
-      "grep *": "allow",
-      "head": "allow",
-      "head *": "allow",
-      "jq *": "allow",
-      "rg *": "allow",
-      "tail": "allow",
-      "tail *": "allow",
-      "yq *": "allow",
+    // metadata / low-risk inspection
+    { "action": "shell", "resource": "column", "effect": "allow" },
+    { "action": "shell", "resource": "column *", "effect": "allow" },
+    { "action": "shell", "resource": "find", "effect": "allow" },
+    { "action": "shell", "resource": "find *", "effect": "allow" },
+    { "action": "shell", "resource": "ls", "effect": "allow" },
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "pwd", "effect": "allow" },
+    { "action": "shell", "resource": "sort", "effect": "allow" },
+    { "action": "shell", "resource": "sort *", "effect": "allow" },
+    { "action": "shell", "resource": "tree", "effect": "allow" },
+    { "action": "shell", "resource": "tree *", "effect": "allow" },
+    { "action": "shell", "resource": "uname", "effect": "allow" },
+    { "action": "shell", "resource": "uname *", "effect": "allow" },
+    { "action": "shell", "resource": "uniq", "effect": "allow" },
+    { "action": "shell", "resource": "uniq *", "effect": "allow" },
+    { "action": "shell", "resource": "wc", "effect": "allow" },
+    { "action": "shell", "resource": "wc *", "effect": "allow" },
+    { "action": "shell", "resource": "which", "effect": "allow" },
+    { "action": "shell", "resource": "which *", "effect": "allow" },
+    { "action": "shell", "resource": "whoami", "effect": "allow" },
 
-      // writes / mutates
-      "cp *": "ask",
-      "echo *": "ask",
-      "mkdir *": "ask",
-      "sed *": "ask",
+    // reads / extraction / transforms
+    { "action": "shell", "resource": "awk *", "effect": "allow" },
+    { "action": "shell", "resource": "base64", "effect": "allow" },
+    { "action": "shell", "resource": "base64 *", "effect": "allow" },
+    { "action": "shell", "resource": "cat", "effect": "allow" },
+    { "action": "shell", "resource": "cat *", "effect": "allow" },
+    { "action": "shell", "resource": "diff *", "effect": "allow" },
+    { "action": "shell", "resource": "grep *", "effect": "allow" },
+    { "action": "shell", "resource": "head", "effect": "allow" },
+    { "action": "shell", "resource": "head *", "effect": "allow" },
+    { "action": "shell", "resource": "jq *", "effect": "allow" },
+    { "action": "shell", "resource": "rg *", "effect": "allow" },
+    { "action": "shell", "resource": "tail", "effect": "allow" },
+    { "action": "shell", "resource": "tail *", "effect": "allow" },
+    { "action": "shell", "resource": "yq *", "effect": "allow" },
 
-      // network
-      "curl *": "ask",
+    // writes / mutates
+    { "action": "shell", "resource": "cp *", "effect": "ask" },
+    { "action": "shell", "resource": "echo *", "effect": "ask" },
+    { "action": "shell", "resource": "mkdir *", "effect": "ask" },
+    { "action": "shell", "resource": "sed *", "effect": "ask" },
 
-      // env / shell variable exposure
-      "declare": "deny",
-      "env": "deny",
-      "export": "deny",
-      // -> allow setting agent controlled variables
-      "export *": "allow",
-      "printenv": "deny",
-      "printenv *": "deny",
-      "set": "deny",
-      "typeset": "deny",
-    },
-  },
+    // network
+    { "action": "shell", "resource": "curl *", "effect": "ask" },
+
+    // env / shell variable exposure
+    { "action": "shell", "resource": "declare", "effect": "deny" },
+    { "action": "shell", "resource": "env", "effect": "deny" },
+    { "action": "shell", "resource": "export", "effect": "deny" },
+    // -> allow setting agent controlled variables
+    { "action": "shell", "resource": "export *", "effect": "allow" },
+    { "action": "shell", "resource": "printenv", "effect": "deny" },
+    { "action": "shell", "resource": "printenv *", "effect": "deny" },
+    { "action": "shell", "resource": "set", "effect": "deny" },
+    { "action": "shell", "resource": "typeset", "effect": "deny" },
+  ],
 }

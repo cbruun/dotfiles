@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "catppuccin"
+  },
+  "keybinds": {
+    "command.palette.show": "ctrl+alt+p",
+    "model.list": "ctrl+l"
+  }
+}
