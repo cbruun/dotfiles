@@ -44,27 +44,26 @@ layout {
   }
 }
 
-// Home PC: middle, primary monitor.
-// WFH with laptop: right, primary monitor.
-// Serial-matched so whichever DP port it enumerates as works.
-// x=0: on the home PC it claims x=0 directly. On the laptop it overlaps eDP-1, so Niri auto-places
-// it flush right of the laptop panel.
+// Home PC: the Alienware is the middle/primary monitor, flanked by the two U2715Hs.
+// All three are serial-matched so it does not matter which DP port they enumerate as. On the
+// laptop (WFH) the Alienware overlaps eDP-1, so Niri auto-places it flush right of the laptop
+// panel.
 output "Dell Inc. DELL AW2723DF 5GHJNP3" {
   mode "2560x1440"
   scale 1
   position x=0 y=0
-}
-
-// Home PC: the UltraSharps flank the Alienware (DP-1 left of it, DP-3 right).
-// Omitting the refresh rate selects the highest available rate for that resolution.
-output "DP-1" {
-  mode "2560x1440"
-  scale 1
-  position x=-2560 y=0
   focus-at-startup
 }
 
-output "DP-3" {
+// Home PC: left UltraSharp.
+output "Dell Inc. DELL U2715H GH85D4AE09CL" {
+  mode "2560x1440"
+  scale 1
+  position x=-2560 y=0
+}
+
+// Home PC: right UltraSharp.
+output "Dell Inc. DELL U2715H GH85D4AE092L" {
   mode "2560x1440"
   scale 1
   position x=2560 y=0
